@@ -30,7 +30,21 @@ Este reto consiste en crear una alerta en cloud watch que nofitique cada vez que
 7. Dar click en "create alarm" 
 <img width="1154" alt="image" src="https://github.com/user-attachments/assets/4b96da29-5fc6-4646-bf86-1f4d7aababe6" />
 8. Esta solución tambien podria ser utilizada usando terraform 
-![image](https://github.com/user-attachments/assets/9895e35e-73ef-4e97-b22c-b467a395a667)
 
-
+`#cloudwatch.tf
+resource "aws_cloudwatch_metric_alarm" "cpu-utilization" {
+  alarm_name                = "high-cpu-utilization-alarm"
+  comparison_operator       = "GreaterThanOrEqualToThreshold"
+  evaluation_periods        = "2"
+  metric_name               = "CPUUtilization"
+  namespace                 = "AWS/EC2"
+  period                    = "120"
+  statistic                 = "Average"
+  threshold                 = "80"
+  alarm_description         = "This metric monitors ec2 cpu utilization"
+  alarm_actions             = [ "${aws_sns_topic.alarm.arn}" ]
+dimensions {
+    InstanceId = "${aws_instance.my_instance.id}"
+  }
+}`
 
